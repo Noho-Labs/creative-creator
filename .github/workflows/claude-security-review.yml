@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   security-review:
-    # Copy of Noho-Labs/noho-ci .github/workflows/claude-security-review.yml@04606e1c346643807acdb0aeae519379c9b03f38:
+    # Copy of Noho-Labs/noho-ci .github/workflows/claude-security-review.yml@45ab55cfd3f89afcae82c0b693b6558841aea15e:
     # this repo's visibility cannot call a private repo's reusable workflow.
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      - uses: anthropics/claude-code-security-review@0c6a49f1fa56a1d472575da86a94dbc1edb78eda # main 2026-02-11
+      - uses: anthropics/claude-code-security-review@0c6a49f1fa56a1d472575da86a94dbc1edb78eda # main
         with:
           comment-pr: true
           upload-results: false
