@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   security-review:
-    # Copy of Noho-Labs/noho-ci .github/workflows/claude-security-review.yml@45ab55cfd3f89afcae82c0b693b6558841aea15e:
+    # Copy of Noho-Labs/noho-ci .github/workflows/claude-security-review.yml@ed9226b73572349bbcd3c7558876c3315ab47ca0:
     # this repo's visibility cannot call a private repo's reusable workflow.
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
@@ -33,4 +33,5 @@ jobs:
           comment-pr: true
           upload-results: false
           claude-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
-          claude-model: claude-opus-5-5
+          claude-model: claude-opus-5
+          run-every-commit: true
